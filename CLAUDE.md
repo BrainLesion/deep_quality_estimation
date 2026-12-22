@@ -7,19 +7,19 @@ Python package `deep_quality_estimation` (Poetry): quality prediction for brain 
 
 ## Commands
 ```bash
-poetry install --with dev
+poetry install
 poetry run pytest --cov deep_quality_estimation --cov-report=xml
-poetry run flake8 .
+poetry run flake8 . --select=E9,F63,F7,F82
 ```
 Python >= 3.9. Versions come from git tags (poetry-dynamic-versioning).
 
 ## Project-specific review points
-- Input assumptions: atlas space, label values and image shape must be checked or documented where the model is called. Review changes that relax these checks with particular care.
+- Input assumptions (README): images in atlas space, and BraTS-style labels (1 necrotic and non-enhancing tumor core, 2 peritumoral edema, 3 enhancing tumor, where 4 from older data is also supported). Check that these are validated or documented where the model is called. Review changes that relax these checks with particular care.
 
 ## Rules for reviews and answers
 
 - This repository is public, so everything you write here is public. Never quote patient data, credentials or private information about people.
 - Claude only reviews and answers in this repository, it does not push to branches.
-- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: it is done automatically by black (a maintainer comments `/format` on the pull request).
+- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: the lint workflow checks it with black, and a separate autoformat workflow fixes it. Never write a slash command (a word that starts with `/`) in a comment, because comments can trigger that workflow.
 - Check the numerics of image code: array axes and orientation, voxel spacing, dtype and value range, and whether label maps stay integer-valued.
-- Check that a change keeps the public API and the documented behavior (README, `docs/`) consistent, and that new behavior has a test.
+- Check that a change keeps the public API and the documented behavior (README and the Sphinx documentation in `docs/source`, where the repository has one) consistent, and that new behavior has a test.
