@@ -25,7 +25,7 @@ This can be used to estimate the quality of a BraTS glioma segmentation for eval
 > It outperforms the model presented in the paper on the test set.
 
 > [!CAUTION]
-The model is biased toward overestimating segmentation quality, as it was mainly trained on high-quality segmentations and exposed to only a few bad samples.
+> The model is biased toward overestimating segmentation quality, as it was mainly trained on high-quality segmentations and exposed to only a few bad samples.
 > We still argue that high scores can be useful.
 
 
